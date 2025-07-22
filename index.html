@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open World Adventure</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a1a, #2c2c2c);
+            overflow: hidden;
+            font-family: 'Courier New', monospace;
+            color: white;
+        }
+        
+        canvas {
+            display: block;
+            image-rendering: pixelated;
+            border: 2px solid #444;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+        
+        #gameContainer {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #2a2a2a, #1a1a1a);
+        }
+        
+        #ui {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(0,0,0,0.8);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            z-index: 100;
+            min-width: 200px;
+        }
+        
+        #ui div {
+            margin: 5px 0;
+            font-size: 14px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+        
+        #ui span {
+            font-weight: bold;
+            color: #4CAF50;
+        }
+        
+        #inventory {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.9);
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            display: flex;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+        
+        .inventory-slot {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid #333;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ccc;
+            font-size: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        
+        .inventory-slot:hover {
+            border-color: #666;
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
+        }
+        
+        .inventory-slot.filled {
+            background: rgba(76, 175, 80, 0.2);
+            border-color: #4CAF50;
+            color: white;
+        }
+        
+        .inventory-slot.filled:hover {
+            background: rgba(76, 175, 80, 0.3);
+            border-color: #66BB6A;
+        }
+        
+        #controls {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0,0,0,0.8);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            font-size: 12px;
+            text-align: right;
+        }
+        
+        #controls div {
+            margin: 3px 0;
+            color: #aaa;
+        }
+        
+        .health-bar {
+            background: #333;
+            height: 4px;
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+        
+        .health-fill {
+            background: linear-gradient(90deg, #4CAF50, #66BB6A);
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        <div id="ui">
+            <div>Health: <span id="health">100</span>/100
+                <div class="health-bar">
+                    <div class="health-fill" id="healthBar" style="width: 100%"></div>
+                </div>
+            </div>
+            <div>Score: <span id="score">0</span></div>
+            <div>Level: <span id="level">1</span></div>
+        </div>
+        <div id="controls">
+            <div><strong>Controls:</strong></div>
+            <div>WASD - Move</div>
+            <div>Click items - Use/Drop</div>
+            <div>Avoid red enemies!</div>
+        </div>
+        <div id="inventory">
+            <div class="inventory-slot" id="slot-0"></div>
+            <div class="inventory-slot" id="slot-1"></div>
+            <div class="inventory-slot" id="slot-2"></div>
+            <div class="inventory-slot" id="slot-3"></div>
+            <div class="inventory-slot" id="slot-4"></div>
+        </div>
+    </div>
+    
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
