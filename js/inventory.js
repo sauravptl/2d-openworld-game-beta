@@ -3,6 +3,7 @@ export class Inventory {
     constructor(size) {
         this.slots = new Array(size).fill(null);
         this.size = size;
+        this.updateUI();
     }
     
     addItem(item) {
@@ -82,9 +83,22 @@ export class Inventory {
                 const shortName = this.getShortName(item.type);
                 slot.innerHTML = `<div style="font-size: 8px;">${shortName}</div><div style="font-size: 10px;">${item.count}</div>`;
                 slot.className = 'inventory-slot filled';
+
+                // Add accessibility attributes
+                slot.setAttribute('role', 'button');
+                slot.setAttribute('aria-label', `Use ${item.type}, quantity ${item.count}`);
+                slot.setAttribute('tabindex', '0');
+                slot.setAttribute('title', `Click to use ${item.type}`);
             } else {
                 slot.innerHTML = '';
                 slot.className = 'inventory-slot';
+
+                // Remove accessibility attributes
+                slot.removeAttribute('role');
+                slot.removeAttribute('aria-label');
+                slot.removeAttribute('tabindex');
+                slot.removeAttribute('title');
+                slot.setAttribute('aria-hidden', 'true');
             }
         }
     }
