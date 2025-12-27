@@ -109,11 +109,24 @@ export class Game {
             gameState.keys[e.key] = false;
         });
         
-        // Inventory clicks
-        document.addEventListener('click', (e) => {
-            if (e.target.classList.contains('inventory-slot')) {
-                const index = parseInt(e.target.id.split('-')[1]);
+        // Inventory interaction
+        const handleInventoryInteraction = (target) => {
+            const slot = target.closest('.inventory-slot');
+            if (slot) {
+                const index = parseInt(slot.id.split('-')[1]);
                 gameState.inventory.removeItem(index);
+            }
+        };
+
+        document.addEventListener('click', (e) => {
+            handleInventoryInteraction(e.target);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.key === 'Enter' || e.key === ' ') &&
+                document.activeElement.classList.contains('inventory-slot')) {
+                e.preventDefault();
+                handleInventoryInteraction(document.activeElement);
             }
         });
         
