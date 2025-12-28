@@ -111,12 +111,26 @@ export class Game {
         
         // Inventory clicks
         document.addEventListener('click', (e) => {
-            if (e.target.classList.contains('inventory-slot')) {
-                const index = parseInt(e.target.id.split('-')[1]);
+            const slot = e.target.closest('.inventory-slot');
+            if (slot) {
+                const index = parseInt(slot.id.split('-')[1]);
                 gameState.inventory.removeItem(index);
             }
         });
         
+        // Inventory keyboard interaction
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                const slot = document.activeElement;
+                if (slot && slot.classList.contains('inventory-slot')) {
+                    const index = parseInt(slot.id.split('-')[1]);
+                    if (gameState.inventory.removeItem(index)) {
+                        e.preventDefault(); // Prevent scrolling with Space
+                    }
+                }
+            }
+        });
+
         // Prevent context menu on right click
         this.canvas.addEventListener('contextmenu', (e) => {
             e.preventDefault();
