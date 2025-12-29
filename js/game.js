@@ -109,11 +109,34 @@ export class Game {
             gameState.keys[e.key] = false;
         });
         
-        // Inventory clicks
+        // Inventory interactions
+        const handleInventoryInteraction = (target) => {
+            const slot = target.closest('.inventory-slot');
+            if (slot) {
+                const index = parseInt(slot.id.split('-')[1]);
+                // Only attempt to use item if slot is filled (or if we want to support empty slot interactions later)
+                // The removeItem method checks bounds and existence internally
+                if (gameState.inventory.removeItem(index)) {
+                    // Refocus the slot after action if it's still focusable,
+                    // though removeItem triggers updateUI which might mess with focus if we weren't careful.
+                    // Since we're not destroying the slot element itself in updateUI, focus should persist.
+                    slot.focus();
+                }
+            }
+        };
+
         document.addEventListener('click', (e) => {
-            if (e.target.classList.contains('inventory-slot')) {
-                const index = parseInt(e.target.id.split('-')[1]);
-                gameState.inventory.removeItem(index);
+            handleInventoryInteraction(e.target);
+        });
+
+        // Keyboard support for inventory
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                const activeElement = document.activeElement;
+                if (activeElement && activeElement.classList.contains('inventory-slot')) {
+                    e.preventDefault(); // Prevent scrolling for Space
+                    handleInventoryInteraction(activeElement);
+                }
             }
         });
         
