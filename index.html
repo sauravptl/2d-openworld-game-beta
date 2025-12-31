@@ -87,6 +87,15 @@
             cursor: pointer;
             transition: all 0.2s ease;
             position: relative;
+            padding: 0;
+            margin: 0;
+            font-family: inherit;
+        }
+
+        .inventory-slot:focus-visible {
+            outline: 2px solid #4CAF50;
+            outline-offset: 2px;
+            border-color: #fff;
         }
         
         .inventory-slot:hover {
@@ -156,12 +165,12 @@
             <div>Click items - Use/Drop</div>
             <div>Avoid red enemies!</div>
         </div>
-        <div id="inventory">
-            <div class="inventory-slot" id="slot-0"></div>
-            <div class="inventory-slot" id="slot-1"></div>
-            <div class="inventory-slot" id="slot-2"></div>
-            <div class="inventory-slot" id="slot-3"></div>
-            <div class="inventory-slot" id="slot-4"></div>
+        <div id="inventory" role="toolbar" aria-label="Inventory">
+            <button type="button" class="inventory-slot" id="slot-0" aria-label="Empty inventory slot"></button>
+            <button type="button" class="inventory-slot" id="slot-1" aria-label="Empty inventory slot"></button>
+            <button type="button" class="inventory-slot" id="slot-2" aria-label="Empty inventory slot"></button>
+            <button type="button" class="inventory-slot" id="slot-3" aria-label="Empty inventory slot"></button>
+            <button type="button" class="inventory-slot" id="slot-4" aria-label="Empty inventory slot"></button>
         </div>
     </div>
     
