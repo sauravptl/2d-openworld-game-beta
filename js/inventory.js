@@ -80,11 +80,17 @@ export class Inventory {
             if (this.slots[i]) {
                 const item = this.slots[i];
                 const shortName = this.getShortName(item.type);
-                slot.innerHTML = `<div style="font-size: 8px;">${shortName}</div><div style="font-size: 10px;">${item.count}</div>`;
+                const itemName = item.type.charAt(0).toUpperCase() + item.type.slice(1);
+
+                slot.innerHTML = `<span style="font-size: 8px; display: block;">${shortName}</span><span style="font-size: 10px; display: block;">${item.count}</span>`;
                 slot.className = 'inventory-slot filled';
+                slot.setAttribute('aria-label', `${itemName}, Quantity: ${item.count}`);
+                slot.setAttribute('title', `${itemName} (x${item.count})`);
             } else {
                 slot.innerHTML = '';
                 slot.className = 'inventory-slot';
+                slot.setAttribute('aria-label', 'Empty inventory slot');
+                slot.removeAttribute('title');
             }
         }
     }
