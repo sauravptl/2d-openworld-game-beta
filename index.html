@@ -79,6 +79,7 @@
             border: 2px solid #333;
             border-radius: 6px;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
             color: #ccc;
@@ -87,6 +88,9 @@
             cursor: pointer;
             transition: all 0.2s ease;
             position: relative;
+            appearance: none;
+            padding: 0;
+            font-family: inherit;
         }
         
         .inventory-slot:hover {
@@ -157,11 +161,11 @@
             <div>Avoid red enemies!</div>
         </div>
         <div id="inventory">
-            <div class="inventory-slot" id="slot-0"></div>
-            <div class="inventory-slot" id="slot-1"></div>
-            <div class="inventory-slot" id="slot-2"></div>
-            <div class="inventory-slot" id="slot-3"></div>
-            <div class="inventory-slot" id="slot-4"></div>
+            <button type="button" class="inventory-slot" id="slot-0" aria-label="Empty inventory slot"></button>
+            <button type="button" class="inventory-slot" id="slot-1" aria-label="Empty inventory slot"></button>
+            <button type="button" class="inventory-slot" id="slot-2" aria-label="Empty inventory slot"></button>
+            <button type="button" class="inventory-slot" id="slot-3" aria-label="Empty inventory slot"></button>
+            <button type="button" class="inventory-slot" id="slot-4" aria-label="Empty inventory slot"></button>
         </div>
     </div>
     
