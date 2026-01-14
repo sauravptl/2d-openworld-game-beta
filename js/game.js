@@ -111,9 +111,18 @@ export class Game {
         
         // Inventory clicks
         document.addEventListener('click', (e) => {
-            if (e.target.classList.contains('inventory-slot')) {
-                const index = parseInt(e.target.id.split('-')[1]);
+            const slot = e.target.closest('.inventory-slot');
+            if (slot) {
+                const index = parseInt(slot.id.split('-')[1]);
                 gameState.inventory.removeItem(index);
+
+                // Return focus to the slot so keyboard users don't lose context
+                // We re-query the slot because removeItem calls updateUI which might replace content
+                // but the slot element itself (the button) should persist in DOM
+                const updatedSlot = document.getElementById(`slot-${index}`);
+                if (updatedSlot) {
+                    updatedSlot.focus();
+                }
             }
         });
         
