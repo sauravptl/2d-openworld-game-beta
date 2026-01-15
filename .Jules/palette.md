@@ -1,0 +1,3 @@
+## 2024-05-22 - Converting Interactive Divs to Buttons
+**Learning:** When refactoring interactive `div`s to `<button>` elements for accessibility, the default user agent styles (border, padding, background) must be explicitly reset. Furthermore, if the original content relied on block-level behavior of children (like stacked `div`s), `flex-direction: column` is often needed on the button itself to preserve the layout, as buttons are inline-block by default but flex containers behavior needs to be explicit.
+**Action:** Always include a CSS reset block for `.classname` when converting to `<button>` and verify internal layout with `flex-direction`. Don't forget `aria-label` for dynamic content.
