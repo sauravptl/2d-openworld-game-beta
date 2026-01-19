@@ -3,6 +3,8 @@ export class Inventory {
     constructor(size) {
         this.slots = new Array(size).fill(null);
         this.size = size;
+        // Ensure UI is in sync with initial empty state
+        this.updateUI();
     }
     
     addItem(item) {
@@ -80,11 +82,14 @@ export class Inventory {
             if (this.slots[i]) {
                 const item = this.slots[i];
                 const shortName = this.getShortName(item.type);
-                slot.innerHTML = `<div style="font-size: 8px;">${shortName}</div><div style="font-size: 10px;">${item.count}</div>`;
+                // Use spans for valid phrasing content inside button, display: block to stack
+                slot.innerHTML = `<span style="font-size: 8px; display: block;">${shortName}</span><span style="font-size: 10px; display: block;">${item.count}</span>`;
                 slot.className = 'inventory-slot filled';
+                slot.setAttribute('aria-label', `${item.count} ${item.type}`);
             } else {
                 slot.innerHTML = '';
                 slot.className = 'inventory-slot';
+                slot.setAttribute('aria-label', `Empty inventory slot ${i + 1}`);
             }
         }
     }
