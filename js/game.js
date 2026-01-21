@@ -111,9 +111,12 @@ export class Game {
         
         // Inventory clicks
         document.addEventListener('click', (e) => {
-            if (e.target.classList.contains('inventory-slot')) {
-                const index = parseInt(e.target.id.split('-')[1]);
+            const slot = e.target.closest('.inventory-slot');
+            if (slot) {
+                const index = parseInt(slot.id.split('-')[1]);
                 gameState.inventory.removeItem(index);
+                // Keep focus on the slot after interaction if it still exists/is relevant
+                slot.focus();
             }
         });
         
