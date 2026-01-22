@@ -3,6 +3,7 @@ export class Inventory {
     constructor(size) {
         this.slots = new Array(size).fill(null);
         this.size = size;
+        this.updateUI(); // Ensure initial UI state has accessibility attributes
     }
     
     addItem(item) {
@@ -80,11 +81,14 @@ export class Inventory {
             if (this.slots[i]) {
                 const item = this.slots[i];
                 const shortName = this.getShortName(item.type);
-                slot.innerHTML = `<div style="font-size: 8px;">${shortName}</div><div style="font-size: 10px;">${item.count}</div>`;
+                // Use spans instead of divs inside button for valid HTML
+                slot.innerHTML = `<span style="display:block; font-size: 8px;">${shortName}</span><span style="display:block; font-size: 10px;">${item.count}</span>`;
                 slot.className = 'inventory-slot filled';
+                slot.setAttribute('aria-label', `${item.type}, Quantity ${item.count}`);
             } else {
                 slot.innerHTML = '';
                 slot.className = 'inventory-slot';
+                slot.setAttribute('aria-label', 'Empty inventory slot');
             }
         }
     }
