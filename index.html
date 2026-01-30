@@ -87,12 +87,21 @@
             cursor: pointer;
             transition: all 0.2s ease;
             position: relative;
+            padding: 0;
+            margin: 0;
+            appearance: none;
+            font-family: inherit;
         }
         
         .inventory-slot:hover {
             border-color: #666;
             background: rgba(255,255,255,0.1);
             transform: translateY(-2px);
+        }
+
+        .inventory-slot:focus-visible {
+            outline: 2px solid #4CAF50;
+            outline-offset: 2px;
         }
         
         .inventory-slot.filled {
@@ -157,11 +166,11 @@
             <div>Avoid red enemies!</div>
         </div>
         <div id="inventory">
-            <div class="inventory-slot" id="slot-0"></div>
-            <div class="inventory-slot" id="slot-1"></div>
-            <div class="inventory-slot" id="slot-2"></div>
-            <div class="inventory-slot" id="slot-3"></div>
-            <div class="inventory-slot" id="slot-4"></div>
+            <button class="inventory-slot" id="slot-0" aria-label="Empty inventory slot"></button>
+            <button class="inventory-slot" id="slot-1" aria-label="Empty inventory slot"></button>
+            <button class="inventory-slot" id="slot-2" aria-label="Empty inventory slot"></button>
+            <button class="inventory-slot" id="slot-3" aria-label="Empty inventory slot"></button>
+            <button class="inventory-slot" id="slot-4" aria-label="Empty inventory slot"></button>
         </div>
     </div>
     
