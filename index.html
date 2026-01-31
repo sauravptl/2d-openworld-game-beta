@@ -87,6 +87,15 @@
             cursor: pointer;
             transition: all 0.2s ease;
             position: relative;
+            padding: 0;
+            margin: 0;
+            font-family: inherit;
+            appearance: none;
+        }
+
+        .inventory-slot:focus-visible {
+            outline: 2px solid #4CAF50;
+            outline-offset: 2px;
         }
         
         .inventory-slot:hover {
@@ -157,11 +166,11 @@
             <div>Avoid red enemies!</div>
         </div>
         <div id="inventory">
-            <div class="inventory-slot" id="slot-0"></div>
-            <div class="inventory-slot" id="slot-1"></div>
-            <div class="inventory-slot" id="slot-2"></div>
-            <div class="inventory-slot" id="slot-3"></div>
-            <div class="inventory-slot" id="slot-4"></div>
+            <button class="inventory-slot" id="slot-0"></button>
+            <button class="inventory-slot" id="slot-1"></button>
+            <button class="inventory-slot" id="slot-2"></button>
+            <button class="inventory-slot" id="slot-3"></button>
+            <button class="inventory-slot" id="slot-4"></button>
         </div>
     </div>
     

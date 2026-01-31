@@ -3,6 +3,7 @@ export class Inventory {
     constructor(size) {
         this.slots = new Array(size).fill(null);
         this.size = size;
+        this.updateUI();
     }
     
     addItem(item) {
@@ -82,9 +83,11 @@ export class Inventory {
                 const shortName = this.getShortName(item.type);
                 slot.innerHTML = `<div style="font-size: 8px;">${shortName}</div><div style="font-size: 10px;">${item.count}</div>`;
                 slot.className = 'inventory-slot filled';
+                slot.setAttribute('aria-label', `${item.type}, quantity ${item.count}`);
             } else {
                 slot.innerHTML = '';
                 slot.className = 'inventory-slot';
+                slot.setAttribute('aria-label', 'Empty inventory slot');
             }
         }
     }
