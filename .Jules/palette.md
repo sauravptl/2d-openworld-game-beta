@@ -1,0 +1,3 @@
+## 2024-05-23 - [Interactive Elements Semantics]
+**Learning:** Interactive UI elements like inventory slots, even if they look like custom containers, should be semantic `<button>` elements. This provides keyboard accessibility (tab focus, enter/space activation) and proper screen reader support out of the box. Using `div` requires manually adding `tabindex`, `role`, and keydown handlers.
+**Action:** When refactoring custom interactive elements, always prefer `<button>` and use CSS resets (`appearance: none`, `background: none`, `border: none`, etc.) to match the original design, rather than adding accessibility features to non-semantic `div`s.
